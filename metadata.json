@@ -1,0 +1,6 @@
+{
+  "name": "Cash Outflows & Expense Tracker",
+  "description": "Bilingual Cash Outflows register, inventory control system with price fluctuation tracking, food menu price & recipe COGS margin calculator, drawer reconciliation, and executive reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

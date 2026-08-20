@@ -1,0 +1,161 @@
+import { MainCategory, Voucher } from '../types';
+
+export const DEFAULT_MAIN_CATEGORIES: MainCategory[] = [
+  {
+    id: 'mc-cogs',
+    nameEn: 'Cost of Goods Sold (COGS)',
+    nameMy: 'ရောင်းကုန် ကုန်ကျစရိတ်',
+    color: '#10B981', // Emerald
+    isDefault: true,
+    subCategories: [
+      { id: 'sc-fresh-produce', nameEn: 'Fresh Produce', nameMy: 'ကုန်စိမ်း' },
+      { id: 'sc-dry-goods', nameEn: 'Dry Goods', nameMy: 'ကုန်ခြောက်' },
+      { id: 'sc-drinks-water', nameEn: 'Cold Drinks & Water Stock', nameMy: 'အအေး and ရေသန့် stock' },
+      { id: 'sc-packaging', nameEn: 'Takeaway Containers', nameMy: 'ပါဆယ်ဘူး' },
+    ],
+  },
+  {
+    id: 'mc-labor',
+    nameEn: 'Labor Expenses',
+    nameMy: 'လုပ်အားခ နှင့် ဝန်ထမ်းစရိတ်',
+    color: '#6366F1', // Indigo
+    isDefault: true,
+    subCategories: [
+      { id: 'sc-staff-general', nameEn: 'Staff General Expenses', nameMy: 'ဝန်ထမ်း အထွေထွေအသုံး' },
+      { id: 'sc-salary-advance', nameEn: 'Salary Advance', nameMy: 'ဝန်ထမ်းကြို ထုတ်' },
+      { id: 'sc-salary-settlement', nameEn: 'Staff Salary Settlement', nameMy: 'ဝန်ထမ်းလစာရှင်း' },
+      { id: 'sc-special-allowance', nameEn: 'Staff Special Allowance', nameMy: 'ဝန်ထမ်း အထူးအခွင့်အရေး' },
+      { id: 'sc-staff-meals-uniforms', nameEn: 'Staff Meals & Uniforms', nameMy: 'ဝန်ထမ်းစား and uniforms' },
+      { id: 'sc-brokerage', nameEn: 'Brokerage / Commission', nameMy: 'ပွဲစားခ' },
+    ],
+  },
+  {
+    id: 'mc-occupancy',
+    nameEn: 'Occupancy & Operating Expenses',
+    nameMy: 'ဆိုင် / လုပ်ငန်း လည်ပတ်စရိတ်',
+    color: '#F59E0B', // Amber
+    isDefault: true,
+    subCategories: [
+      { id: 'sc-rent-lease', nameEn: 'Rent or Lease Payments', nameMy: 'Rent or lease payments' },
+      { id: 'sc-utilities', nameEn: 'Electricity, Gas & Water Utilities', nameMy: 'Electricity, gas, and water utilities' },
+      { id: 'sc-garbage', nameEn: 'Waste Disposal', nameMy: 'အမှိုက်ပစ်' },
+      { id: 'sc-internet', nameEn: 'Internet Bill', nameMy: 'internet ဘေ' },
+      { id: 'sc-phone', nameEn: 'Phone Bill', nameMy: 'ဖုန်းဘေ' },
+    ],
+  },
+  {
+    id: 'mc-ga',
+    nameEn: 'General & Administrative (G&A)',
+    nameMy: 'အထွေထွေ နှင့် စီမံခန့်ခွဲရေး',
+    color: '#8B5CF6', // Purple
+    isDefault: true,
+    subCategories: [
+      { id: 'sc-guest-registration', nameEn: 'Guest Registration / Clearances', nameMy: 'ဧည့်စာရင်း' },
+      { id: 'sc-office-counter', nameEn: 'Office / Counter Expenses', nameMy: 'ရုံးခန်း/ကောင်တာ အသုံးစာရိတ်' },
+      { id: 'sc-travel', nameEn: 'Travel Expenses', nameMy: 'ခရီးစာရိတ်' },
+      { id: 'sc-misc', nameEn: 'Misc Expenses', nameMy: 'အခြားစာရိတ်အမျိုးမျိုး' },
+    ],
+  },
+  {
+    id: 'mc-capital',
+    nameEn: 'Maintenance & Capital Outflows',
+    nameMy: 'ပြင်ဆင်ထိန်းသိမ်းမှု နှင့် ရင်းနှီးမြှုပ်နှံမှု',
+    color: '#EF4444', // Red
+    isDefault: true,
+    subCategories: [
+      { id: 'sc-electrical-repair', nameEn: 'Electrical Repairs & Accessories', nameMy: 'လျှပ်စစ် ပြုပြင် / ဆက်စပ်ပစ္စည်းဝယ်' },
+      { id: 'sc-plumbing-repair', nameEn: 'Plumbing Repairs & Accessories', nameMy: 'ရေပိုက် ပြုပြင် / ဆက်စပ်ပစ္စည်းဝယ်' },
+      { id: 'sc-kitchen-supplies', nameEn: 'Kitchen Supplies & Equipment', nameMy: 'စားဖိုချောင် ပစ္စည်းဝယ်' },
+      { id: 'sc-building-repair', nameEn: 'Building Maintenance & Accessories', nameMy: 'အဆောက်အဦး  ပြုပြင် / ဆက်စပ်ပစ္စည်းဝယ်' },
+      { id: 'sc-bank-loan', nameEn: 'Bank Loan & Debt Repayments', nameMy: 'Bank loan and debt repayments' },
+      { id: 'sc-taxes-licenses', nameEn: 'Taxes & License Renewals', nameMy: 'Taxes and license renewals' },
+    ],
+  },
+];
+
+export const DEFAULT_CATEGORIES = DEFAULT_MAIN_CATEGORIES;
+
+const today = new Date().toISOString().split('T')[0];
+
+export const INITIAL_VOUCHERS: Voucher[] = [
+  {
+    id: 'vch-1001',
+    voucherNo: 'VCH-20260806-001',
+    date: today,
+    time: '08:30',
+    mainCategory: 'Cost of Goods Sold (COGS)',
+    subCategory: 'ကုန်စိမ်း',
+    category: 'Cost of Goods Sold (COGS) › ကုန်စိမ်း',
+    payee: 'မနက်ခင်း ဟင်းသီးဟင်းရွက် ပွဲရုံ (Morning Vegetable Market)',
+    amount: 85000,
+    currency: 'MMK',
+    paymentSource: 'Petty Cash Box',
+    approvedBy: 'ဦးမောင်မောင် (Manager)',
+    notes: 'ခရမ်းချဉ်သီး၊ ငရုတ်သီး၊ သံပုရာသီးနှင့် ဟင်းသီးဟင်းရွက်များ ဝယ်ယူခြင်း',
+    createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
+  },
+  {
+    id: 'vch-1002',
+    voucherNo: 'VCH-20260806-002',
+    date: today,
+    time: '10:15',
+    mainCategory: 'Cost of Goods Sold (COGS)',
+    subCategory: 'ကုန်ခြောက်',
+    category: 'Cost of Goods Sold (COGS) › ကုန်ခြောက်',
+    payee: 'အောင်သပြေ ကုန်စုံဆိုင် (Dry Grocery Wholesale)',
+    amount: 120000,
+    currency: 'MMK',
+    paymentSource: 'Cash Drawer',
+    approvedBy: 'ဒေါ်အေးအေး (Supervisor)',
+    notes: 'ဆန်၊ ဆီ၊ ငရုတ်သီးမှုန့်နှင့် ဆား အိတ်များ ဝယ်ယူခြင်း',
+    createdAt: new Date(Date.now() - 3600000 * 3).toISOString(),
+  },
+  {
+    id: 'vch-1003',
+    voucherNo: 'VCH-20260806-003',
+    date: today,
+    time: '11:45',
+    mainCategory: 'Labor Expenses',
+    subCategory: 'ဝန်ထမ်းကြို ထုတ်',
+    category: 'Labor Expenses › ဝန်ထမ်းကြို ထုတ်',
+    payee: 'မောင်ကျော်ကျော် (Waiter / စားပွဲထိုး)',
+    amount: 50000,
+    currency: 'MMK',
+    paymentSource: 'Petty Cash Box',
+    approvedBy: 'ဦးမောင်မောင် (Manager)',
+    notes: 'မိသားစု အရေးပေါ် လိုအပ်ချက်အတွက် လစာကြိုထုတ်ယူခြင်း',
+    createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
+  },
+  {
+    id: 'vch-1004',
+    voucherNo: 'VCH-20260806-004',
+    date: today,
+    time: '14:20',
+    mainCategory: 'Maintenance & Capital Outflows',
+    subCategory: 'လျှပ်စစ် ပြုပြင် / ဆက်စပ်ပစ္စည်းဝယ်',
+    category: 'Maintenance & Capital Outflows › လျှပ်စစ် ပြုပြင် / ဆက်စပ်ပစ္စည်းဝယ်',
+    payee: 'ကိုစိုး အဲကွန်း ပြင်ဆိုင် (AC Repair Specialist)',
+    amount: 45000,
+    currency: 'MMK',
+    paymentSource: 'Petty Cash Box',
+    approvedBy: 'ဦးမောင်မောင် (Manager)',
+    notes: 'ဧည့်ခန်းမ အဲကွန်း ဂက်စ်ဖြည့်ခြင်းနှင့် လေစစ်ဆေးခြင်း',
+    createdAt: new Date(Date.now() - 3600000 * 1).toISOString(),
+  },
+  {
+    id: 'vch-1005',
+    voucherNo: 'VCH-20260806-005',
+    date: today,
+    time: '16:00',
+    mainCategory: 'Occupancy & Operating Expenses',
+    subCategory: 'အမှိုက်ပစ်',
+    category: 'Occupancy & Operating Expenses › အမှိုက်ပစ်',
+    payee: 'မြို့နယ် သန့်ရှင်းရေး ဝန်ဆောင်မှု (City Waste Management)',
+    amount: 15000,
+    currency: 'MMK',
+    paymentSource: 'Cash Drawer',
+    approvedBy: 'ဒေါ်အေးအေး (Supervisor)',
+    notes: 'လစဉ် သန့်ရှင်းရေးနှင့် အမှိုက်သိမ်းခ ပေးချေခြင်း',
+    createdAt: new Date().toISOString(),
+  },
+];
